@@ -1067,6 +1067,46 @@ a.committee-card:focus-visible .committee-name::after {
   border-bottom: 1px solid rgba(200,150,62,0.4);
 }
 
+.hero-meta-link { color: inherit; text-decoration: none; border-bottom: 1px solid var(--gold); }
+.hero-meta-link:hover { color: var(--gold-light); }
+.notice-text a { color: var(--gold); font-weight: 600; }
+
+.program-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+.program-day {
+  padding: 1.4rem 1.5rem;
+  background: var(--white);
+  border: 1px solid rgba(10, 22, 40, 0.08);
+  border-top: 3px solid var(--gold);
+  border-radius: 10px;
+}
+.program-day-date {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+.program-day ul { list-style: none; margin: 0; padding: 0; }
+.program-day li {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+  padding: 0.45rem 0;
+  border-top: 1px solid rgba(10, 22, 40, 0.06);
+}
+.program-day li:first-child { border-top: 0; }
+.program-day li span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
 .policy-note {
   display: flex;
   align-items: flex-start;
@@ -1473,7 +1513,7 @@ a.past-item:focus-visible .past-year::after {
 }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .nav-links { display: none; }
   .hamburger { display: flex; }
 }
@@ -1553,6 +1593,7 @@ a.past-item:focus-visible .past-year::after {
       <li><a href="#venue">Venue</a></li>
       <li><a href="#accommodation">Hotels</a></li>
       <li><a href="#registration">Registration</a></li>
+      <li><a href="#program">Program</a></li>
       <li><a href="#past">Past WISE</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -1593,8 +1634,8 @@ a.past-item:focus-visible .past-year::after {
         <div class="hero-meta-value">December 16–18, 2026</div>
       </div>
       <div class="hero-meta-item">
-        <div class="hero-meta-label">Submissions</div>
-        <div class="hero-meta-value">Now Open</div>
+        <div class="hero-meta-label">Program</div>
+        <div class="hero-meta-value"><a class="hero-meta-link" href="#program">Now Available &#8594;</a></div>
       </div>
     </div>
   </div>
@@ -1666,8 +1707,8 @@ a.past-item:focus-visible .past-year::after {
     <div class="notice reveal">
       <span class="notice-label">New</span>
       <div class="notice-body">
-        <div class="notice-title">Decision notifications moved to September 25, 2026</div>
-        <p class="notice-text">We received over 400 submissions this year — an extraordinary response to our call for papers. Processing them properly requires additional time, so acceptance decisions will now be communicated by <strong>September 25, 2026</strong>, rather than September 18. Thank you for your patience.</p>
+        <div class="notice-title">The WISE 2026 program is now available</div>
+        <p class="notice-text">The full conference program, with all sessions, tracks, papers and discussants, is now online. <a href="WISE-2026-Program.pdf" target="_blank" rel="noopener">Download the program (PDF)</a>, browse it on <a href="https://paperfox.ai/conference/wise2026/program" target="_blank" rel="noopener noreferrer">PaperFox</a>, or see the <a href="#program">program overview</a> below.</p>
       </div>
     </div>
     <div class="timeline reveal">
@@ -2147,7 +2188,38 @@ a.past-item:focus-visible .past-year::after {
     <div class="reveal">
       <div class="section-label">Conference Schedule</div>
       <h2 class="section-title">Program &amp; Social Events</h2>
-      <p class="section-text">The program and social events for WISE 2026 are being planned. The conference will feature an evening welcome reception on Wednesday, December 16, followed by two full days of paper presentations with assigned discussants on December 17–18. Details will be announced closer to the conference date.</p>
+      <p class="section-text">The full program for WISE 2026 is now available: an evening welcome reception on Wednesday, December 16, followed by two full days of paper presentations in three parallel tracks on December 17–18, all at Nova SBE in Carcavelos.</p>
+      <div class="cfp-actions">
+        <a class="cfp-submit" href="WISE-2026-Program.pdf" target="_blank" rel="noopener">Download the Program (PDF) &#8594;</a>
+        <a class="cfp-download" href="https://paperfox.ai/conference/wise2026/program" target="_blank" rel="noopener noreferrer">View on PaperFox</a>
+      </div>
+      <div class="program-days">
+        <div class="program-day">
+          <div class="program-day-date">Wednesday, Dec 16</div>
+          <ul>
+            <li><span>17:30</span>Registration opens</li>
+            <li><span>18:00&ndash;20:30</span>Welcome reception, joint with WITS (Hovione Atrium)</li>
+          </ul>
+        </div>
+        <div class="program-day">
+          <div class="program-day-date">Thursday, Dec 17</div>
+          <ul>
+            <li><span>7:10&ndash;8:10</span>Shuttle buses from the hotels</li>
+            <li><span>8:30&ndash;18:05</span>Paper sessions 1&ndash;4</li>
+            <li><span>12:20&ndash;14:00</span>Lunch and panel: <em>From IS Research to AI Impact: Opportunities at the Academia&ndash;Industry Interface</em></li>
+            <li><span>19:00</span>Joint WISE &amp; WITS dinner, Marina de Cascais (shuttles from Nova SBE at 18:35)</li>
+          </ul>
+        </div>
+        <div class="program-day">
+          <div class="program-day-date">Friday, Dec 18</div>
+          <ul>
+            <li><span>7:10&ndash;8:10</span>Shuttle buses from the hotels</li>
+            <li><span>8:30&ndash;17:35</span>Paper sessions 5&ndash;8</li>
+            <li><span>12:10&ndash;12:45</span>Business meeting and best paper awards (Hovione Atrium)</li>
+            <li><span>17:35</span>Adjourn</li>
+          </ul>
+        </div>
+      </div>
       <div class="policy-note">
         <span class="policy-note-icon">&#9888;</span>
         <div>
