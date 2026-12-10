@@ -95,7 +95,7 @@ body {
 
 .nav-links a { white-space: nowrap; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .nav-links { gap: 1.25rem; }
   .nav-links a { font-size: 0.72rem; letter-spacing: 0.06em; }
 }
@@ -1113,6 +1113,153 @@ a.committee-card:focus-visible .committee-name::after {
   color: var(--gold);
 }
 
+.program-day li a {
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200,150,62,0.55);
+}
+.program-day li a:hover { color: var(--gold); }
+
+/* ── SHUTTLE BUSES ── */
+.bus-block { margin-top: 3rem; }
+.bus-block-title {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+.bus-block-days {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .bus-block-days { display: block; margin: 0.35rem 0 0; }
+}
+.bus-block-sub {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  max-width: 700px;
+  margin-bottom: 1.25rem;
+}
+.bus-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: 0.9rem;
+}
+.bus-route {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--white);
+  border: 1px solid rgba(10, 22, 40, 0.08);
+  border-radius: 10px;
+}
+.bus-code {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  background: var(--line-color, var(--navy));
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+.bus-code--1 { --line-color: #0a1628; }
+.bus-code--2 { --line-color: #b5832f; }
+.bus-code--3 { --line-color: #3f6fb5; }
+.bus-code--4 { --line-color: #2f7d6d; }
+.bus-stops { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; }
+.bus-stops li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text);
+  border-top: 1px solid rgba(10, 22, 40, 0.06);
+}
+.bus-stops li:first-child { border-top: 0; padding-top: 0.1rem; }
+.bus-stop-note {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 0.15rem;
+}
+.bus-time {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+.bus-dinner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0.9rem;
+  align-items: start;
+}
+.bus-dinner-card {
+  padding: 1.3rem 1.4rem;
+  background: var(--white);
+  border: 1px solid rgba(10, 22, 40, 0.08);
+  border-top: 3px solid var(--gold);
+  border-radius: 10px;
+}
+.bus-dinner-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.35rem;
+}
+.bus-dinner-time {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.bus-dinner-time small {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+.bus-dinner-text {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.bus-lines { list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.bus-lines li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text);
+  border-top: 1px solid rgba(10, 22, 40, 0.06);
+}
+.bus-lines .bus-code { min-width: 2rem; height: 2rem; font-size: 0.8rem; border-radius: 6px; }
+.bus-lines li > span:last-child { padding-top: 0.25rem; }
+.bus-lines small { color: var(--text-light); }
+
 .policy-note {
   display: flex;
   align-items: flex-start;
@@ -1519,7 +1666,7 @@ a.past-item:focus-visible .past-year::after {
 }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .nav-links { display: none; }
   .hamburger { display: flex; }
 }
@@ -1597,6 +1744,7 @@ a.past-item:focus-visible .past-year::after {
       <li><a href="#cfp">Call for Papers</a></li>
       <li><a href="#committee">Committee</a></li>
       <li><a href="#venue">Venue</a></li>
+      <li><a href="#buses">Shuttles</a></li>
       <li><a href="#accommodation">Hotels</a></li>
       <li><a href="#registration">Registration</a></li>
       <li><a href="#program">Program</a></li>
@@ -1614,6 +1762,7 @@ a.past-item:focus-visible .past-year::after {
   <a href="#cfp" onclick="closeMobile()">Call for Papers</a>
   <a href="#committee" onclick="closeMobile()">Committee</a>
   <a href="#venue" onclick="closeMobile()">Venue</a>
+  <a href="#buses" onclick="closeMobile()">Shuttle Buses</a>
   <a href="#accommodation" onclick="closeMobile()">Accommodation</a>
   <a href="#registration" onclick="closeMobile()">Registration</a>
   <a href="#program" onclick="closeMobile()">Program</a>
@@ -1909,7 +2058,7 @@ a.past-item:focus-visible .past-year::after {
       <div class="venue-feature">
         <div class="venue-feature-icon">&#9992;</div>
         <h4>Getting There</h4>
-        <p>Lisbon Humberto Delgado Airport (LIS) is about 30 minutes from campus by car. Ride-hailing services such as Uber and Bolt are widely available and inexpensive. By train, the Cascais line from Cais do Sodr&eacute; in central Lisbon stops at Carcavelos.</p>
+        <p>Lisbon Humberto Delgado Airport (LIS) is about 30 minutes from campus by car. Ride-hailing services such as Uber and Bolt are widely available and inexpensive. By train, the Cascais line from Cais do Sodr&eacute; in central Lisbon stops at Carcavelos. On Thursday and Friday, shuttle buses run to campus from several hotel areas. <a href="#buses">See the shuttle schedule &rarr;</a></p>
       </div>
       <div class="venue-feature">
         <div class="venue-feature-icon">&#127968;</div>
@@ -1941,6 +2090,99 @@ a.past-item:focus-visible .past-year::after {
         <div class="explore-item">
           <h4>Sintra</h4>
           <p>Romantic palaces in misty, forested hills &mdash; about 40 minutes by direct train from Lisbon&#8217;s Rossio station.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SHUTTLE BUSES ── -->
+<section class="section section--gray" id="buses">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Getting to Nova SBE</div>
+      <h2 class="section-title">Shuttle Buses</h2>
+      <p class="section-text">WISE and WITS run shuttle buses from several hotel areas to Nova SBE on the mornings of Thursday 17 and Friday 18 December, and to and from the conference dinner on Thursday. There are no buses on Wednesday 16 December (the welcome reception is on campus) or after the sessions on Friday.</p>
+    </div>
+
+    <div class="bus-block reveal">
+      <h3 class="bus-block-title">Morning buses to Nova SBE <span class="bus-block-days">Thu 17 &amp; Fri 18 Dec</span></h3>
+      <p class="bus-block-sub">Same times on Thursday and Friday. Please be at the stop <strong>10 minutes before</strong> the time shown. All buses arrive at Nova SBE by 08:10, and sessions start at 08:30.</p>
+      <div class="bus-routes">
+        <div class="bus-route">
+          <span class="bus-code bus-code--1">1A</span>
+          <ul class="bus-stops">
+            <li><span>Cais do Sodr&eacute;, Corpo Santo Hotel</span><span class="bus-time">07:10</span></li>
+            <li><span>Pra&ccedil;a dos Restauradores, at the Metro exit</span><span class="bus-time">07:30</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--1">1B</span>
+          <ul class="bus-stops">
+            <li><span>Marqu&ecirc;s de Pombal, HF F&eacute;nix Lisboa</span><span class="bus-time">07:40</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--2">2A</span>
+          <ul class="bus-stops">
+            <li><span>Vila Gal&eacute; &Oacute;pera, Alc&acirc;ntara</span><span class="bus-time">07:40</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--2">2B</span>
+          <ul class="bus-stops">
+            <li><span>Altis Bel&eacute;m Hotel &amp; Spa</span><span class="bus-time">07:40</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--3">3A</span>
+          <ul class="bus-stops">
+            <li><span>Lagoas Park Hotel</span><span class="bus-time">07:35</span></li>
+            <li><span>Hotel Real Oeiras</span><span class="bus-time">07:45</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--3">3B</span>
+          <ul class="bus-stops">
+            <li><span>Pa&ccedil;o de Arcos, in front of the Pingo Doce supermarket<span class="bus-stop-note">Av. Senhor Jesus dos Navegantes 3, about 300&nbsp;m from the Vila Gal&eacute; Collection Pal&aacute;cio dos Arcos</span></span><span class="bus-time">07:55</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--4">4A</span>
+          <ul class="bus-stops">
+            <li><span>Pestana Cidadela Cascais</span><span class="bus-time">07:30</span></li>
+            <li><span>Hotel Pal&aacute;cio Estoril</span><span class="bus-time">07:45</span></li>
+          </ul>
+        </div>
+        <div class="bus-route">
+          <span class="bus-code bus-code--4">4B</span>
+          <ul class="bus-stops">
+            <li><span>Hotel Riviera</span><span class="bus-time">07:20 &amp; 07:50</span></li>
+            <li><span>Carcavelos Beach Hotel</span><span class="bus-time">07:25 &amp; 07:55</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="bus-block-sub" style="margin-top:1.25rem;margin-bottom:0">If your hotel is not on the list, please use the nearest stop. From Cais do Sodr&eacute;, the Cascais line train to Carcavelos takes about 30 minutes, followed by a 10-minute walk to campus.</p>
+    </div>
+
+    <div class="bus-block reveal">
+      <h3 class="bus-block-title">Conference dinner <span class="bus-block-days">Thu 17 Dec</span></h3>
+      <div class="bus-dinner">
+        <div class="bus-dinner-card">
+          <div class="bus-dinner-label">To the dinner</div>
+          <div class="bus-dinner-time">18:35</div>
+          <p class="bus-dinner-text">Buses leave Nova SBE for the dinner at Marina de Cascais.</p>
+        </div>
+        <div class="bus-dinner-card">
+          <div class="bus-dinner-label">Return to the hotels</div>
+          <div class="bus-dinner-time">21:30 <small>and</small> 23:00</div>
+          <p class="bus-dinner-text">Buses leave Marina de Cascais on four lines:</p>
+          <ul class="bus-lines">
+            <li><span class="bus-code bus-code--1">1</span><span>Marqu&ecirc;s de Pombal, Pra&ccedil;a dos Restauradores, Cais do Sodr&eacute;</span></li>
+            <li><span class="bus-code bus-code--2">2</span><span>Altis Bel&eacute;m, Vila Gal&eacute; &Oacute;pera</span></li>
+            <li><span class="bus-code bus-code--3">3</span><span>Pa&ccedil;o de Arcos (Pingo Doce), Hotel Real Oeiras, Lagoas Park Hotel</span></li>
+            <li><span class="bus-code bus-code--4">4</span><span>Hotel Pal&aacute;cio Estoril, Hotel Riviera and Carcavelos Beach Hotel <small>(Pestana Cidadela Cascais is a short walk from the Marina)</small></span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -2204,23 +2446,22 @@ a.past-item:focus-visible .past-year::after {
         <div class="program-day">
           <div class="program-day-date">Wednesday, Dec 16</div>
           <ul>
-            <li><span>17:30</span>Registration opens</li>
-            <li><span>18:00&ndash;20:30</span>Welcome reception, joint with WITS (Hovione Atrium)</li>
+            <li><span>17:30&ndash;20:30</span>Registration and welcome reception, joint with WITS (Hovione Atrium)</li>
           </ul>
         </div>
         <div class="program-day">
           <div class="program-day-date">Thursday, Dec 17</div>
           <ul>
-            <li><span>7:10&ndash;8:10</span>Shuttle buses from the hotels</li>
+            <li><span>7:10&ndash;8:10</span><a href="#buses">Shuttle buses</a> from the hotels</li>
             <li><span>8:30&ndash;18:05</span>Paper sessions 1&ndash;4</li>
             <li><span>12:20&ndash;14:00</span>Lunch and panel: <em>From IS Research to AI Impact: Opportunities at the Academia&ndash;Industry Interface</em></li>
-            <li><span>19:00</span>Joint WISE &amp; WITS dinner, Marina de Cascais (shuttles from Nova SBE at 18:35)</li>
+            <li><span>19:00</span>Joint WISE &amp; WITS dinner, Marina de Cascais (<a href="#buses">shuttles</a> from Nova SBE at 18:35)</li>
           </ul>
         </div>
         <div class="program-day">
           <div class="program-day-date">Friday, Dec 18</div>
           <ul>
-            <li><span>7:10&ndash;8:10</span>Shuttle buses from the hotels</li>
+            <li><span>7:10&ndash;8:10</span><a href="#buses">Shuttle buses</a> from the hotels</li>
             <li><span>8:30&ndash;17:35</span>Paper sessions 5&ndash;8</li>
             <li><span>12:10&ndash;12:45</span>Business meeting and best paper awards (Hovione Atrium)</li>
             <li><span>17:35</span>Adjourn</li>
